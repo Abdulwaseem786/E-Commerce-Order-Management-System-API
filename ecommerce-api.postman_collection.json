@@ -1,0 +1,851 @@
+{
+  "info": {
+    "name": "E-Commerce Order Management API",
+    "_postman_id": "ecommerce-api-collection",
+    "description": "Complete API collection for E-Commerce Order Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "Create Product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "pm.environment.set(\"product_id\", jsonData.id);",
+                  "console.log(\"Product ID saved:\", jsonData.id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Laptop Pro 15\",\n  \"description\": \"High-performance laptop with 16GB RAM\",\n  \"price\": 1299.99,\n  \"quantity\": 50\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/products",
+              "host": ["{{base_url}}"],
+              "path": ["api", "products"]
+            },
+            "description": "Create a new product"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/products?page=0&size=10",
+              "host": ["{{base_url}}"],
+              "path": ["api", "products"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                },
+                {
+                  "key": "inStockOnly",
+                  "value": "false",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Get all products with pagination"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Products (In Stock Only)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/products?inStockOnly=true",
+              "host": ["{{base_url}}"],
+              "path": ["api", "products"],
+              "query": [
+                {
+                  "key": "inStockOnly",
+                  "value": "true"
+                }
+              ]
+            },
+            "description": "Get only products that are in stock"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Product by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/products/{{product_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "products", "{{product_id}}"]
+            },
+            "description": "Get a specific product by ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Product",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Laptop Pro 15 (Updated)\",\n  \"description\": \"High-performance laptop with 32GB RAM\",\n  \"price\": 1499.99,\n  \"quantity\": 45\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/products/{{product_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "products", "{{product_id}}"]
+            },
+            "description": "Update an existing product"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Product",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/products/{{product_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "products", "{{product_id}}"]
+            },
+            "description": "Delete a product"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Orders",
+      "item": [
+        {
+          "name": "Create Order",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "pm.environment.set(\"order_id\", jsonData.id);",
+                  "console.log(\"Order ID saved:\", jsonData.id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerId\": 1001,\n  \"products\": [\n    {\n      \"productId\": \"{{product_id}}\",\n      \"quantity\": 2\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/orders",
+              "host": ["{{base_url}}"],
+              "path": ["api", "orders"]
+            },
+            "description": "Create a new order"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Orders",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/orders?page=0&size=10",
+              "host": ["{{base_url}}"],
+              "path": ["api", "orders"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                },
+                {
+                  "key": "status",
+                  "value": "PENDING",
+                  "disabled": true
+                },
+                {
+                  "key": "paymentStatus",
+                  "value": "UNPAID",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Get all orders with pagination and optional filters"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Orders by Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/orders?status=PENDING",
+              "host": ["{{base_url}}"],
+              "path": ["api", "orders"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "PENDING"
+                }
+              ]
+            },
+            "description": "Filter orders by status (PENDING, COMPLETED, CANCELED)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Orders by Payment Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/orders?paymentStatus=UNPAID",
+              "host": ["{{base_url}}"],
+              "path": ["api", "orders"],
+              "query": [
+                {
+                  "key": "paymentStatus",
+                  "value": "UNPAID"
+                }
+              ]
+            },
+            "description": "Filter orders by payment status (UNPAID, PAID, FAILED)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Order by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/orders/{{order_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "orders", "{{order_id}}"]
+            },
+            "description": "Get a specific order by ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Order Status - Complete",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"COMPLETED\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/orders/{{order_id}}/status",
+              "host": ["{{base_url}}"],
+              "path": ["api", "orders", "{{order_id}}", "status"]
+            },
+            "description": "Update order status to COMPLETED"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Order Status - Cancel",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"CANCELED\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/orders/{{order_id}}/status",
+              "host": ["{{base_url}}"],
+              "path": ["api", "orders", "{{order_id}}", "status"]
+            },
+            "description": "Update order status to CANCELED"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Payment Webhook",
+      "item": [
+        {
+          "name": "Payment Webhook - Success",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Webhook-Secret",
+                "value": "test-secret-key-123"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": \"{{order_id}}\",\n  \"paymentStatus\": \"PAID\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/payment-webhook",
+              "host": ["{{base_url}}"],
+              "path": ["api", "payment-webhook"]
+            },
+            "description": "Simulate successful payment webhook"
+          },
+          "response": []
+        },
+        {
+          "name": "Payment Webhook - Failed",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Webhook-Secret",
+                "value": "test-secret-key-123"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": \"{{order_id}}\",\n  \"paymentStatus\": \"FAILED\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/payment-webhook",
+              "host": ["{{base_url}}"],
+              "path": ["api", "payment-webhook"]
+            },
+            "description": "Simulate failed payment webhook"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Quick Actions",
+      "item": [
+        {
+          "name": "Create Order with Payment Completed",
+          "item": [
+            {
+              "name": "Step 1: Create Product",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Product created successfully\", function () {",
+                      "    pm.response.to.have.status(201);",
+                      "});",
+                      "",
+                      "var jsonData = pm.response.json();",
+                      "pm.environment.set(\"product_id\", jsonData.id);",
+                      "pm.environment.set(\"product_name\", jsonData.name);",
+                      "pm.environment.set(\"product_price\", jsonData.price);",
+                      "",
+                      "console.log(\"✅ Product Created:\", jsonData.name);",
+                      "console.log(\"   ID:\", jsonData.id);",
+                      "console.log(\"   Price:\", jsonData.price);"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Premium Laptop Pro\",\n  \"description\": \"High-performance laptop for professionals\",\n  \"price\": 1499.99,\n  \"quantity\": 100\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/products",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "products"]
+                },
+                "description": "Creates a new product for testing"
+              },
+              "response": []
+            },
+            {
+              "name": "Step 2: Create Order",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Order created successfully\", function () {",
+                      "    pm.response.to.have.status(201);",
+                      "});",
+                      "",
+                      "var jsonData = pm.response.json();",
+                      "pm.environment.set(\"order_id\", jsonData.id);",
+                      "pm.environment.set(\"order_total\", jsonData.totalPrice);",
+                      "",
+                      "console.log(\"✅ Order Created:\");",
+                      "console.log(\"   Order ID:\", jsonData.id);",
+                      "console.log(\"   Customer:\", jsonData.customerId);",
+                      "console.log(\"   Total:\", jsonData.totalPrice);",
+                      "console.log(\"   Status:\", jsonData.status);",
+                      "console.log(\"   Payment:\", jsonData.paymentStatus);"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"customerId\": 1001,\n  \"products\": [\n    {\n      \"productId\": \"{{product_id}}\",\n      \"quantity\": 2\n    }\n  ]\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/orders",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "orders"]
+                },
+                "description": "Creates order in PENDING status with UNPAID payment"
+              },
+              "response": []
+            },
+            {
+              "name": "Step 3: Process Payment",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Payment processed successfully\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "",
+                      "pm.test(\"Payment status is PAID\", function () {",
+                      "    var jsonData = pm.response.json();",
+                      "    pm.expect(jsonData.paymentStatus).to.eql(\"PAID\");",
+                      "});",
+                      "",
+                      "var jsonData = pm.response.json();",
+                      "console.log(\"✅ Payment Processed:\");",
+                      "console.log(\"   Order ID:\", jsonData.id);",
+                      "console.log(\"   Payment Status:\", jsonData.paymentStatus);",
+                      "console.log(\"   Order Status:\", jsonData.status);"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-Webhook-Secret",
+                    "value": "test-secret-key-123"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"orderId\": \"{{order_id}}\",\n  \"paymentStatus\": \"PAID\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/payment-webhook",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "payment-webhook"]
+                },
+                "description": "Simulates payment processor webhook - marks payment as PAID"
+              },
+              "response": []
+            },
+            {
+              "name": "Step 4: Complete Order",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Order completed successfully\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "",
+                      "pm.test(\"Order status is COMPLETED\", function () {",
+                      "    var jsonData = pm.response.json();",
+                      "    pm.expect(jsonData.status).to.eql(\"COMPLETED\");",
+                      "});",
+                      "",
+                      "pm.test(\"Payment status is PAID\", function () {",
+                      "    var jsonData = pm.response.json();",
+                      "    pm.expect(jsonData.paymentStatus).to.eql(\"PAID\");",
+                      "});",
+                      "",
+                      "var jsonData = pm.response.json();",
+                      "console.log(\"✅ Order Completed:\");",
+                      "console.log(\"   Order ID:\", jsonData.id);",
+                      "console.log(\"   Status:\", jsonData.status);",
+                      "console.log(\"   Payment:\", jsonData.paymentStatus);",
+                      "console.log(\"   Total:\", jsonData.totalPrice);",
+                      "console.log(\"\");",
+                      "console.log(\"🎉 Complete order flow finished successfully!\");"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"COMPLETED\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/orders/{{order_id}}/status",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "orders", "{{order_id}}", "status"]
+                },
+                "description": "Marks order as COMPLETED"
+              },
+              "response": []
+            },
+            {
+              "name": "Verify: Get Final Order Details",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Order retrieved successfully\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "",
+                      "pm.test(\"Order is fully completed\", function () {",
+                      "    var jsonData = pm.response.json();",
+                      "    pm.expect(jsonData.status).to.eql(\"COMPLETED\");",
+                      "    pm.expect(jsonData.paymentStatus).to.eql(\"PAID\");",
+                      "});",
+                      "",
+                      "var jsonData = pm.response.json();",
+                      "console.log(\"\");",
+                      "console.log(\"═══════════════════════════════════════\");",
+                      "console.log(\"📋 FINAL ORDER SUMMARY\");",
+                      "console.log(\"═══════════════════════════════════════\");",
+                      "console.log(\"Order ID:\", jsonData.id);",
+                      "console.log(\"Customer:\", jsonData.customerId);",
+                      "console.log(\"Status:\", jsonData.status);",
+                      "console.log(\"Payment:\", jsonData.paymentStatus);",
+                      "console.log(\"Total Amount:\", jsonData.totalPrice);",
+                      "console.log(\"Items:\", jsonData.items.length);",
+                      "console.log(\"Created:\", jsonData.createdAt);",
+                      "console.log(\"Updated:\", jsonData.updatedAt);",
+                      "console.log(\"═══════════════════════════════════════\");"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/orders/{{order_id}}",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "orders", "{{order_id}}"]
+                },
+                "description": "Retrieves the final order to verify it's completed and paid"
+              },
+              "response": []
+            }
+          ],
+          "description": "Complete workflow to create an order and mark it as completed with payment"
+        }
+      ],
+      "description": "Pre-configured workflows for common scenarios"
+    },
+    {
+      "name": "Test Scenarios",
+      "item": [
+        {
+          "name": "Complete Order Flow",
+          "item": [
+            {
+              "name": "1. Create Product",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 201\", function () {",
+                      "    pm.response.to.have.status(201);",
+                      "});",
+                      "",
+                      "var jsonData = pm.response.json();",
+                      "pm.environment.set(\"product_id\", jsonData.id);",
+                      "console.log(\"Product ID:\", jsonData.id);"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Test Laptop\",\n  \"description\": \"For testing complete flow\",\n  \"price\": 999.99,\n  \"quantity\": 100\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/products",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "products"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "2. Create Order",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 201\", function () {",
+                      "    pm.response.to.have.status(201);",
+                      "});",
+                      "",
+                      "var jsonData = pm.response.json();",
+                      "pm.environment.set(\"order_id\", jsonData.id);",
+                      "console.log(\"Order ID:\", jsonData.id);"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"customerId\": 1001,\n  \"products\": [\n    {\n      \"productId\": \"{{product_id}}\",\n      \"quantity\": 2\n    }\n  ]\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/orders",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "orders"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "3. Process Payment (Success)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "",
+                      "pm.test(\"Payment status is PAID\", function () {",
+                      "    var jsonData = pm.response.json();",
+                      "    pm.expect(jsonData.paymentStatus).to.eql(\"PAID\");",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-Webhook-Secret",
+                    "value": "test-secret-key-123"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"orderId\": \"{{order_id}}\",\n  \"paymentStatus\": \"PAID\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/payment-webhook",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "payment-webhook"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "4. Complete Order",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "",
+                      "pm.test(\"Order status is COMPLETED\", function () {",
+                      "    var jsonData = pm.response.json();",
+                      "    pm.expect(jsonData.status).to.eql(\"COMPLETED\");",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"COMPLETED\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/orders/{{order_id}}/status",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "orders", "{{order_id}}", "status"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "5. Verify Final Order",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Order is COMPLETED and PAID\", function () {",
+                      "    var jsonData = pm.response.json();",
+                      "    pm.expect(jsonData.status).to.eql(\"COMPLETED\");",
+                      "    pm.expect(jsonData.paymentStatus).to.eql(\"PAID\");",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/orders/{{order_id}}",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "orders", "{{order_id}}"]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080",
+      "type": "string"
+    }
+  ]
+}
+
